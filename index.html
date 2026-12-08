@@ -13,64 +13,212 @@
       body.auth-locked > *:not(#maim-auth-gate) {
         display: none !important;
       }
+      @keyframes maim-yb-spin {
+        to { transform: rotate(360deg); }
+      }
+      @keyframes maim-yb-bob {
+        50% { transform: translateY(-1.5px); }
+      }
       #maim-auth-gate {
+        --yb: #ffc400;
+        --yb-deep: #f5ac00;
+        --yb-ink: #2b2b2b;
+        --brand-dark: #8f5b00;
+        --ink: #1e293b;
+        --muted: #526075;
+        --line: #e2e8f0;
+        --ok: #15803d;
+        --danger: #dc2626;
         position: fixed;
         inset: 0;
         z-index: 99999;
-        background: radial-gradient(circle at 50% 20%, #1e293b 0%, #0f172a 100%);
+        background: radial-gradient(circle at 20% 10%, #fff3b0 0%, transparent 45%),
+                    linear-gradient(160deg, #fff8d6 0%, #f6f6f3 65%);
         display: flex;
         align-items: center;
         justify-content: center;
         padding: 20px;
-        font-family: 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
+        font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
       }
       .maim-auth-card {
-        background: rgba(30, 41, 59, 0.95);
-        border: 2px solid #10b981;
-        border-radius: 20px;
-        padding: 36px 32px;
+        background: #ffffff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 36px 28px;
         max-width: 440px;
         width: 100%;
         text-align: center;
-        color: #f8fafc;
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        color: var(--ink);
+        box-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 4px 16px rgba(15, 23, 42, .05);
+      }
+      .maim-login-hero {
+        position: relative;
+        height: 110px;
+        margin: -6px -8px 16px;
+        overflow: hidden;
+      }
+      .maim-login-hero .rider {
+        position: absolute;
+        left: 50%;
+        bottom: 8px;
+        transform: translateX(-50%);
+      }
+      .maim-login-hero .yb-bike {
+        display: inline-block;
+        vertical-align: middle;
+        overflow: visible;
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .25));
+        animation: maim-yb-bob 1s ease-in-out infinite;
+      }
+      .maim-login-hero .yb-bike .yb-wheel {
+        animation: maim-yb-spin 1.2s linear infinite;
+      }
+      .maim-login-hero .road {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 8px;
+        border-radius: 4px;
+        background: var(--yb-ink) repeating-linear-gradient(90deg, var(--yb) 0 18px, transparent 18px 30px) 0 50% / 100% 2px no-repeat;
+      }
+      .maim-auth-badge {
+        display: inline-block;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--brand-dark);
+        background: #fef3c7;
+        border: 1px solid #fde68a;
+        border-radius: 999px;
+        padding: 3px 12px;
+        letter-spacing: 0.08em;
+        margin-bottom: 10px;
+      }
+      .maim-auth-title {
+        margin: 0 0 10px;
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--ink);
+        line-height: 1.3;
+      }
+      .maim-auth-desc {
+        margin: 0;
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+      .maim-auth-desc b {
+        color: var(--brand-dark);
+      }
+      .maim-auth-status {
+        margin-top: 16px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.45;
+        color: var(--brand-dark);
+        background: #fffbeb;
+        border: 1px solid #fde68a;
+        min-height: 20px;
+      }
+      .maim-auth-status.is-ok {
+        color: var(--ok);
+        background: #f0fdf4;
+        border-color: #bbf7d0;
+      }
+      .maim-auth-status.is-error {
+        color: var(--danger);
+        background: #fef2f2;
+        border-color: #fecaca;
       }
       .maim-auth-btn {
-        margin-top: 22px;
+        margin-top: 18px;
         width: 100%;
-        padding: 13px 20px;
-        border-radius: 12px;
-        border: none;
-        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-        color: #ffffff;
-        font-size: 15px;
+        padding: 12px 22px;
+        border-radius: 10px;
+        border: 1px solid var(--yb);
+        background: var(--yb);
+        color: var(--yb-ink);
+        font-size: 15.5px;
         font-weight: 700;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
         gap: 10px;
-        box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
-        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        box-shadow: 0 4px 12px rgba(245, 172, 0, 0.25);
+        transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
       }
       .maim-auth-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 12px 24px rgba(16, 185, 129, 0.45);
+        background: var(--yb-deep);
+        border-color: var(--yb-deep);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(245, 172, 0, 0.35);
+      }
+      .maim-auth-btn img {
+        background: #ffffff;
+        border-radius: 50%;
+        padding: 3px;
+        width: 24px;
+        height: 24px;
+        box-sizing: border-box;
+      }
+      .maim-auth-hint {
+        margin: 12px 0 0;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .maim-login-hero .yb-bike,
+        .maim-login-hero .yb-bike .yb-wheel {
+          animation: none !important;
+        }
       }
     </style>
 </head>
 <body class="light-mode auth-locked">
     <div id="maim-auth-gate">
         <div class="maim-auth-card">
-            <div style="width:60px;height:60px;border-radius:16px;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.4);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:28px;">🔒</div>
-            <div style="font-size:12px;font-weight:700;color:#34d399;letter-spacing:0.08em;margin-bottom:6px;">YOUBIKE ENTERPRISE SECURITY</div>
-            <h2 style="margin:0 0 10px;font-size:22px;font-weight:800;color:#ffffff;">維修維護提升改善會議 數據戰情室</h2>
-            <p style="margin:0;font-size:13.5px;color:#cbd5e1;line-height:1.6;">本系統包含全區營運與維護內部指標，請使用公司授權之 <b>@youbike.com.tw</b> Google 企業帳號登入驗證後方可調閱數據。</p>
-            <div id="maim-auth-status" style="margin-top:14px;font-size:13px;color:#fbbf24;min-height:20px;">正在檢查企業登入狀態...</div>
+            <div class="maim-login-hero">
+                <span class="rider">
+                    <svg class="yb-bike" width="132" height="87" viewBox="0 0 68 44" aria-hidden="true">
+                        <g class="yb-wheel" style="transform-origin:15px 31px">
+                            <circle cx="15" cy="31" r="10" fill="none" stroke="var(--yb-ink)" stroke-width="2.6"/>
+                            <path d="M5 31H25M15 21V41M8 24L22 38M8 38L22 24" stroke="var(--yb-ink)" stroke-width="1" opacity=".45"/>
+                            <circle cx="15" cy="31" r="2" fill="var(--yb-ink)"/>
+                        </g>
+                        <g class="yb-wheel" style="transform-origin:53px 31px">
+                            <circle cx="53" cy="31" r="10" fill="none" stroke="var(--yb-ink)" stroke-width="2.6"/>
+                            <path d="M43 31H63M53 21V41M46 24L60 38M46 38L60 24" stroke="var(--yb-ink)" stroke-width="1" opacity=".45"/>
+                            <circle cx="53" cy="31" r="2" fill="var(--yb-ink)"/>
+                        </g>
+                        <path d="M 4 31 A 11 11 0 0 1 25 24 L 23 27 A 8 8 0 0 0 6.5 31 Z" fill="#ffc400" stroke="#f59e0b" stroke-width="0.8"/>
+                        <path d="M 15 31 L 5 31 M 15 31 L 8 24" fill="none" stroke="#334155" stroke-width="1.2" stroke-linecap="round"/>
+                        <path d="M 47 24 A 10 10 0 0 1 56 22" fill="none" stroke="#ffc400" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M 15 31 L 32 31 L 26 14 Z" fill="none" stroke="#e2e8f0" stroke-width="3.4" stroke-linejoin="round"/>
+                        <path d="M 15 31 L 26 14" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M 32 31 Q 40 30 45 13" fill="none" stroke="#ffc400" stroke-width="4.2" stroke-linecap="round"/>
+                        <path d="M 32 31 Q 40 30 45 13" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M 45 13 L 53 31" stroke="#e2e8f0" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M 45 13 L 43 7 H 48" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M 26 14 L 26 10" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round"/>
+                        <path d="M 21 10 Q 26 9 31 10 Q 29 13 25 13 Q 22 13 21 10 Z" fill="#1e293b"/>
+                        <rect x="49" y="10" width="14" height="9" rx="2" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+                        <path d="M 53 10 v 9 M 57 10 v 9 M 61 10 v 9 M 49 14.5 h 14" stroke="#1e293b" stroke-width="0.9" opacity=".5"/>
+                    </svg>
+                </span>
+                <div class="road"></div>
+            </div>
+            <div class="maim-auth-badge">YOUBIKE ENTERPRISE SECURITY</div>
+            <h2 class="maim-auth-title">維修維護提升改善會議</h2>
+            <p class="maim-auth-desc">本系統包含全區營運與維護內部指標，請使用公司授權之 <b>@youbike.com.tw</b> Google 企業帳號登入驗證後方可調閱數據。</p>
+            <div id="maim-auth-status" class="maim-auth-status">正在檢查企業登入狀態...</div>
             <button id="maim-login-btn" class="maim-auth-btn" style="display:none;">
-                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18" height="18" alt="">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="24" height="24" alt="">
                 <span>使用 YouBike 企業帳號登入</span>
             </button>
+            <p class="maim-auth-hint">僅限公司授權企業帳號登入存取（@youbike.com.tw）</p>
         </div>
     </div>
 
@@ -276,30 +424,34 @@
           return /^[^@]+@(youbike\.com(\.tw|\.cn)?|giantcycling\.com|giant\.com(\.tw|\.cn)?|giant-bicycles\.com(\.tw)?)$/.test(e);
         }
 
+        function setAuthStatus(msg, state) {
+          statusEl.textContent = msg;
+          statusEl.classList.remove('is-ok', 'is-error');
+          if (state === 'ok') statusEl.classList.add('is-ok');
+          else if (state === 'error') statusEl.classList.add('is-error');
+        }
+
         let booted = false;
         auth.onAuthStateChanged(async (user) => {
           if (!user) {
-            statusEl.textContent = '請點擊下方按鈕驗證公司企業信箱';
+            setAuthStatus('請點擊下方按鈕驗證公司企業信箱', 'warn');
             loginBtn.style.display = 'flex';
             return;
           }
           if (!isCompanyEmail(user.email)) {
             await auth.signOut();
-            statusEl.style.color = '#f87171';
-            statusEl.textContent = '拒絕存取：僅限 @youbike.com.tw 或集團企業信箱登入（目前為 ' + user.email + '）';
+            setAuthStatus('拒絕存取：僅限 @youbike.com.tw 或集團企業信箱登入（目前為 ' + user.email + '）', 'error');
             loginBtn.style.display = 'flex';
             return;
           }
           if (booted) return;
           booted = true;
           loginBtn.style.display = 'none';
-          statusEl.style.color = '#34d399';
-          statusEl.textContent = '驗證通過（' + user.email + '），正在自雲端安全載入最新數據...';
+          setAuthStatus('驗證通過（' + user.email + '），正在自雲端安全載入最新數據...', 'ok');
           try {
             const snap = await db.collection('maimReports').doc('current').get();
             if (!snap.exists) {
-              statusEl.style.color = '#f87171';
-              statusEl.textContent = '雲端尚無報表資料 (maimReports/current)';
+              setAuthStatus('雲端尚無報表資料 (maimReports/current)', 'error');
               return;
             }
             const cloudData = snap.data();
@@ -311,8 +463,7 @@
           } catch (err) {
             booted = false;
             console.error('Failed to load MaIM cloud data:', err);
-            statusEl.style.color = '#f87171';
-            statusEl.textContent = '載入雲端數據失敗：' + (err.message || err);
+            setAuthStatus('載入雲端數據失敗：' + (err.message || err), 'error');
             loginBtn.style.display = 'flex';
           }
         });
@@ -321,12 +472,10 @@
           const provider = new firebase.auth.GoogleAuthProvider();
           provider.setCustomParameters({ prompt: 'select_account', hd: 'youbike.com.tw' });
           try {
-            statusEl.style.color = '#fbbf24';
-            statusEl.textContent = '正在開啟 Google 企業驗證視窗...';
+            setAuthStatus('正在開啟 Google 企業驗證視窗...', 'warn');
             await auth.signInWithPopup(provider);
           } catch (e) {
-            statusEl.style.color = '#f87171';
-            statusEl.textContent = '登入取消或失敗：' + (e.message || e.code);
+            setAuthStatus('登入取消或失敗：' + (e.message || e.code), 'error');
           }
         });
       })();
